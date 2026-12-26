@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara kami bekerja, Dua Reka</title>
+<meta name="description" content="Dari ide sampai rilis: perjalanan Tebak Kartu, dikerjakan berdua oleh Dua Reka.">
+<meta property="og:title" content="Cara kami bekerja, Dua Reka">
+<meta property="og:description" content="Dari ide sampai rilis: perjalanan Tebak Kartu, dikerjakan berdua oleh Dua Reka.">
+<meta property="og:url" content="https://duareka25.github.io/cara.html">
+<meta property="og:image" content="https://duareka25.github.io/img/og.png">
+<meta name="theme-color" content="#fdd504">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.webp" width="900" height="236" alt="Dua Reka, ke beranda"></a>
+  <nav aria-label="Navigasi utama">
+    <a href="tebak-kartu.html" data-s="Kartu">Tebak Kartu</a>
+    <a href="kaiju.html">Kaiju</a>
+    <a href="bengkel.html">Bengkel</a>
+    <a href="cara.html" data-s="Cara" aria-current="page">Cara kami bekerja</a>
+  </nav>
+</header>
+
+<main id="isi">
+<section class="how" id="cara">
+  <div class="wrap">
+    <h1>Berdua, dari ide sampai rilis</h1>
+    <p class="big">Kami developer game indie dengan tim dua orang. Tekan tutsnya untuk mengikuti perjalanan Tebak Kartu.</p>
+    <div class="desk">
+      <div class="screen">
+        <div class="step">
+          <div class="say"><h2>Ide</h2><p>Memilih game yang ingin kami mainkan sendiri. Tebak Kartu dimulai dari satu aturan: ingat, ikuti, tebak.</p></div>
+          <svg class="sketch" viewBox="0 0 520 330" role="img" aria-label="Sketsa aturan Tebak Kartu: tiga kartu, dua di antaranya bertukar tempat">
+            <g transform="rotate(-4 95 190)"><rect pathLength="1" x="35" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M95 160c-14 18-32 25-32 42 0 16 20 20 28 7l-6 24h20l-6-24c8 13 28 9 28-7 0-17-18-24-32-42z"/></g>
+            <g transform="rotate(2 260 190)"><rect pathLength="1" x="200" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M240 172c2-28 42-26 41 0-1 18-21 18-21 38M260 230v2"/></g>
+            <g transform="rotate(5 425 190)"><rect pathLength="1" x="365" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M405 172c2-28 42-26 41 0-1 18-21 18-21 38M425 230v2"/></g>
+            <path class="late" pathLength="1" d="M98 82C150 12 370 8 424 78M424 78l-5-27M424 78l-26-10M424 302c-70 32-256 30-324 2M100 304l25-9M100 304l19 19"/>
+          </svg>
+        </div>
+        <div class="step">
+          <div class="say"><h2>Kode</h2><p>Merancang aturan main dan mencobanya langsung. Ini inti kode yang mengocok kartu di halaman ini.</p></div>
+          <div class="code"><pre><code><i>// tukar dua kartu secara acak</i>
+const a = acak(3);
+const b = (a + 1 + acak(2)) % 3;
+
+[slots[a], slots[b]] =
+  [slots[b], slots[a]];
+
+place();</code></pre><div class="mix" aria-hidden="true"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"></div></div>
+        </div>
+        <div class="step">
+          <div class="say"><h2>Visual</h2><p>Menentukan gaya dan memilih hasil akhirnya. Setiap set kartu punya karakter sendiri.</p></div>
+          <div class="hand"><img src="img/c-delta_0.webp" width="360" height="540" alt="Raja Hati, set Delta" loading="lazy"><img src="img/c-nusantara_1.webp" width="360" height="540" alt="Ratu Hati, set Nusantara" loading="lazy"><img src="img/c-kacapatri_0.webp" width="360" height="540" alt="Raja Hati, set Kaca Patri" loading="lazy"><img src="img/c-orbit_0.webp" width="360" height="540" alt="Raja Hati, set Orbit" loading="lazy"><img src="img/c-topeng_1.webp" width="360" height="540" alt="Ratu Hati, set Topeng" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="say"><h2>Promosi</h2><p>Menentukan cerita yang ingin disampaikan. Ini beberapa poster untuk Instagram.</p></div>
+          <div class="posters"><img src="img/tk-poster-03.webp" width="640" height="800" alt="Poster Tebak Kartu: Ingat kartu ini" loading="lazy"><img src="img/tk-poster-01.webp" width="640" height="800" alt="Poster Tebak Kartu: Ingat, ikuti, tebak" loading="lazy"><img src="img/tk-poster-07.webp" width="640" height="800" alt="Poster Tebak Kartu: 5 kali beruntun" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="say"><h2>Rilis</h2><p>Menekan tombol terbit. Tebak Kartu sudah bisa dimainkan di browser, dan segera hadir di Android.</p><a class="btn" href="https://duarekaid.itch.io/tebak-kartu" target="_blank" rel="noopener">Main gratis di itch.io</a></div>
+          <div class="launch"><img src="img/i-tebak.webp" width="192" height="192" alt="Ikon aplikasi Tebak Kartu" loading="lazy"><img class="phone" src="img/tk-mode.webp" width="720" height="1413" alt="Tebak Kartu di layar HP, menu pilihan mode" loading="lazy"></div>
+        </div>
+      </div>
+      <fieldset class="keys">
+        <legend>Pilih tahap</legend>
+        <label><input type="radio" name="tahap" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM10 21h4"/></svg>Ide</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Kode</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 10 13M10 13c-4-1-6 2-6 7 5 1 8-1 8-5zM14 9l3 3"/></svg>Visual</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 5V5L7 10zM7 14l1 6h3l-1-5M21 10v4"/></svg>Promosi</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v8H5M10 8l-5 5 5 5"/></svg>Rilis</span></label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" width="900" height="236" alt="Dua Reka" loading="lazy">
+  <p>Developer game indie, dibuat berdua di Indonesia.</p>
+  <a href="index.html">Ke beranda</a>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tebak Kartu, game dari Dua Reka</title>
+<meta name="description" content="Ingat kartunya, ikuti kocokannya, lalu tebak. Main gratis di browser.">
+<meta property="og:title" content="Tebak Kartu, game dari Dua Reka">
+<meta property="og:description" content="Ingat kartunya, ikuti kocokannya, lalu tebak. Main gratis di browser.">
+<meta property="og:url" content="https://duareka25.github.io/tebak-kartu.html">
+<meta property="og:image" content="https://duareka25.github.io/img/og.png">
+<meta name="theme-color" content="#fdd504">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.webp" width="900" height="236" alt="Dua Reka, ke beranda"></a>
+  <nav aria-label="Navigasi utama">
+    <a href="tebak-kartu.html" data-s="Kartu" aria-current="page">Tebak Kartu</a>
+    <a href="kaiju.html">Kaiju</a>
+    <a href="bengkel.html">Bengkel</a>
+    <a href="cara.html" data-s="Cara">Cara kami bekerja</a>
+  </nav>
+</header>
+
+<main id="isi">
+<section class="lab" aria-label="Tebak Kartu">
+  <div class="stage"><canvas id="holo" aria-hidden="true"></canvas></div>
+    <article class="intro" id="tebak" data-model="kartu">
+      <div class="intro-body">
+        <img class="appicon" src="img/i-tebak.webp" width="192" height="192" alt="">
+        <h1>Tebak Kartu</h1>
+        <p>Satu kartu dibuka sebentar, lalu semuanya ditutup dan dikocok di depan matamu. Ikuti posisinya, ketuk yang benar. Gampang, sampai kocokannya mulai cepat.</p>
+        <dl><div><dt>Jenis</dt><dd>Kartu, memori</dd></div><div><dt>Untuk</dt><dd>Browser, segera di Android</dd></div><div><dt>Status</dt><dd>Sudah bisa dimainkan</dd></div></dl>
+        <div class="acts"><a class="btn" href="https://duarekaid.itch.io/tebak-kartu" target="_blank" rel="noopener">Main gratis di itch.io</a><button class="btn ghost only3d" data-toggle type="button" aria-pressed="false">Lihat wujud aslinya</button></div>
+      </div>
+    </article>
+</section>
+<div class="world felt">
+      <div class="wrap play">
+        <div class="play-text">
+          <h2>Coba di sini</h2>
+          <p>Ingat Raja Sekop, ikuti kocokannya, lalu pilih kartunya. Tiap tebakan benar membuat kocokan berikutnya lebih cepat.</p>
+          <button class="btn" id="deal" type="button">Kocok kartunya</button>
+          <p class="msg" id="msg" role="status">Beruntun: 0</p>
+        </div>
+        <div class="table" id="table" role="group" aria-label="Tiga kartu di meja">
+          <button class="card up" type="button" disabled><img class="front" src="img/c-nusantara_1.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+          <button class="card up" type="button" disabled><img class="front" src="img/c-kacapatri_0.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+          <button class="card up" type="button" disabled><img class="front" src="img/c-topeng_1.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+        </div>
+      </div>
+      <div class="wrap modes">
+        <h2>Tiga mode, sembilan set kartu</h2>
+        <p class="lede">Main santai di Klasik, kejar 90 detik di Lawan Waktu, atau bertahan dengan satu nyawa di Tanpa Batas. Versi lengkapnya bisa dimainkan langsung di browser, tanpa unduh.</p><a class="btn" href="https://duarekaid.itch.io/tebak-kartu" target="_blank" rel="noopener">Main gratis di itch.io</a>
+      </div>
+      <div class="fan">
+        <a class="shot" href="img/tk-mode.webp"><img loading="lazy" src="img/tk-mode.webp" width="720" height="1413" alt="Layar pilih mode Tebak Kartu: Klasik, Lawan Waktu, dan Tanpa Batas"></a>
+        <a class="shot" href="img/tk-ingat.webp"><img loading="lazy" src="img/tk-ingat.webp" width="720" height="1413" alt="Empat kartu di meja hijau, satu terbuka: 10 Sekop"></a>
+        <a class="shot" href="img/tk-kocok.webp"><img loading="lazy" src="img/tk-kocok.webp" width="720" height="1413" alt="Kartu tertutup sedang dikocok dan saling bertukar tempat"></a>
+        <a class="shot" href="img/tk-benar.webp"><img loading="lazy" src="img/tk-benar.webp" width="720" height="1413" alt="Tebakan benar, skor bertambah 30"></a>
+        <a class="shot" href="img/tk-toko.webp"><img loading="lazy" src="img/tk-toko.webp" width="720" height="1413" alt="Toko Kartu dengan berbagai desain punggung kartu"></a>
+      </div>
+    </div>
+</main>
+
+<footer>
+  <img src="img/logo.webp" width="900" height="236" alt="Dua Reka" loading="lazy">
+  <p>Developer game indie, dibuat berdua di Indonesia.</p>
+  <a href="kaiju.html">Berikutnya: Last Night</a>
+</footer>
+
+<dialog id="box" aria-label="Screenshot ukuran penuh"><form method="dialog"><button aria-label="Tutup screenshot">Tutup</button></form><img alt=""><p></p></dialog>
+
+<script defer src="js/three.min.js"></script>
+<script defer src="js/model-kartu.js"></script>
+<script defer src="js/page.js"></script>
+<script defer src="js/scene.js"></script>
+</body>
+</html>

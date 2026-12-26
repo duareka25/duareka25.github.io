@@ -10,12 +10,12 @@ $$('.shot').forEach(a => a.addEventListener('click', e => {
   $('img', box).src = a.href; $('img', box).alt = alt; $('p', box).textContent = alt;
   box.showModal();
 }));
-box.addEventListener('click', e => e.target === box && box.close());
+box?.addEventListener('click', e => e.target === box && box.close());
 
 const cmp = $('.compare');
-$('input', cmp).addEventListener('input', e => cmp.style.setProperty('--p', e.target.value + '%'));
+if (cmp) $('input', cmp).addEventListener('input', e => cmp.style.setProperty('--p', e.target.value + '%'));
 
-$('#roster').innerHTML = 'Kerocon Ravager Toxicus Voltar Titanus Necrox Colossor Dreadwing Abyssal Ignaroth Frostmaw Oblivion Behemoth Apocalypse The_Alpha'.split(' ')
+if ($('#roster')) $('#roster').innerHTML = 'Kerocon Ravager Toxicus Voltar Titanus Necrox Colossor Dreadwing Abyssal Ignaroth Frostmaw Oblivion Behemoth Apocalypse The_Alpha'.split(' ')
   .map(n => `<li><img loading="lazy" src="img/m-${n.toLowerCase()}.webp" width="256" height="256" alt="">${n.replace('_', ' ')}</li>`).join('');
 
 // Tebak Kartu mini
@@ -25,7 +25,7 @@ let slots = [-1, 0, 1], streak = 0;
 const place = () => cards.forEach((c, i) => c.style.setProperty('--s', slots[i]));
 place();
 
-deal.addEventListener('click', async () => {
+deal?.addEventListener('click', async () => {
   deal.disabled = true;
   cards.forEach(c => { c.classList.remove('win'); c.classList.add('up'); c.style.setProperty('--t', '.45s'); });
   msg.textContent = 'Ingat Raja Sekop.';

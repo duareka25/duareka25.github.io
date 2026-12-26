@@ -179,9 +179,13 @@ function lab() {
   };
 
   const spin = new THREE.Group(); scene.add(spin);
-  const models = {}, mixers = [];
+  const mixers = [];
 
-  // Kartu
+  // Tiap halaman game hanya memuat modelnya sendiri.
+  const intro = $('.intro'), name = intro.dataset.model, cards = name === 'kartu';
+  const show = m => spin.add(m);
+
+  if (cards) {
   const kartu = new THREE.Group(), tex = n => { const t = new THREE.TextureLoader().load(MODELS[n]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const back = tex('ukiran-koral');
   ['nusantara_1', 'delta_0', 'kacapatri_0', 'topeng_1', 'orbit_0'].forEach((n, i) => {
@@ -196,22 +200,22 @@ function lab() {
     k.rotation.y = Math.PI; k.position.z = -.012; c.add(f, k);
     c.position.set(q * .5, -Math.abs(q) * .13, .09 * i - .18); c.rotation.z = -q * .2; kartu.add(c);
   });
-  twin(kartu); models.kartu = fit(kartu, 2.75, 2.02);
+  twin(kartu); show(fit(kartu, 2.75, 2.02));
+  }
 
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, gltf = new THREE.GLTFLoader();
-  gltf.parse(bytes(MODELS.motor), '', ({ scene: o }) => {
+  if (name === 'motor') gltf.parse(bytes(MODELS.motor), '', ({ scene: o }) => {
     const look = { Cat: [0xc8120e, .22, .25], Krom: [0xdddddd, .12, 1], Logam: [0x8a8d92, .35, 1], Emas: [0xd9a02c, .25, 1], Plastik: [0x15161a, .55, 0], Karet: [0x0c0c0d, .85, 0], Jok: [0x1b1716, .7, 0], KacaMobil: [0x111820, .06, .3], LampuDepan: [0xffffff, .2, 0, 1.4], LampuBelakang: [0xff1a10, .3, 0, .8], Sein: [0xff8a00, .3, 0, .4], Plat: [0xf4f4f0, .5, 0] };
     o.traverse(m => {
       const d = m.isMesh && look[m.material.name.split('.')[0]]; if (!d) return;
       m.material = new THREE.MeshPhysicalMaterial({ color: d[0], roughness: d[1], metalness: d[2], emissive: d[3] ? d[0] : 0, emissiveIntensity: d[3] || 0, clearcoat: d[0] === 0xc8120e ? 1 : 0 });
     });
-    twin(o); models.motor = fit(o, 3.5, 1.86); show();
+    twin(o); show(fit(o, 3.5, 1.86));
   }, console.error);
-  gltf.parse(bytes(MODELS.abyssal), '', g => {
+  if (name === 'kaiju') gltf.parse(bytes(MODELS.abyssal), '', g => {
     g.scene.traverse(m => { if (m.isLight) m.visible = false; });
-    twin(g.scene); models.kaiju = fit(g.scene, 4, 2.1); models.kaiju.children[0].rotation.x = .5;
+    twin(g.scene); const o = fit(g.scene, 4, 2.1); o.children[0].rotation.x = .5; show(o);
     if (g.animations.length) { const x = new THREE.AnimationMixer(g.scene); x.clipAction(g.animations[0]).play(); mixers.push(x); }
-    show();
   }, console.error);
 
   // Proyektor
@@ -234,23 +238,10 @@ function lab() {
   const key = new THREE.DirectionalLight(0xfff4e0, 2.6); key.position.set(3, 6, 5); scene.add(key);
   const under = new THREE.PointLight(0xffffff, 9, 9); under.position.y = .7; scene.add(under);
 
-  // Pergantian game mengikuti gulir halaman
-  const intros = $$('.intro'), buttons = $$('[data-toggle]');
-  let now = -1, solid = false, yaw = 0, vel = 0, pitch = 0, drag = null;
-  const target = new THREE.Color();
-  const show = () => {
-    const name = intros[now]?.dataset.model;
-    spin.clear(); if (models[name]) spin.add(models[name]);
-  };
-  const pick = () => {
-    let i = 0; intros.forEach((e, n) => { if (e.getBoundingClientRect().top < innerHeight * .98) i = n; });
-    if (i === now) return;
-    now = i; target.set(getComputedStyle(intros[i]).getPropertyValue('--accent').trim() || '#3dff9e'); U.col.value.copy(target);
-    setSolid(false); U.cut.value = 0; U.boot.value = calm ? HIGH : LOW; yaw = -.45; vel = 0; pitch = 0; show();
-  };
-  const setSolid = v => { solid = v; buttons.forEach(b => { b.setAttribute('aria-pressed', v); b.textContent = v ? 'Kembali ke hologram' : 'Lihat wujud aslinya'; }); };
-  buttons.forEach(b => b.addEventListener('click', () => setSolid(!solid)));
-  addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
+  const btn = $('[data-toggle]');
+  let solid = false, yaw = -.45, vel = 0, pitch = 0, drag = null;
+  U.col.value.set(getComputedStyle(intro).getPropertyValue('--accent').trim()); U.boot.value = calm ? HIGH : LOW;
+  btn.addEventListener('click', () => { solid = !solid; btn.setAttribute('aria-pressed', solid); btn.textContent = solid ? 'Kembali ke hologram' : 'Lihat wujud aslinya'; });
 
   canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => {
@@ -265,12 +256,12 @@ function lab() {
     camera.setViewOffset(w, h, tall ? 0 : -w * .215, tall ? h * .235 : 0, w, h);
   }, (dt, t) => {
     U.t.value = calm ? 0 : t;
-    if (models[intros[now].dataset.model]) U.boot.value = Math.min(HIGH, U.boot.value + dt * 1.9);
+    if (spin.children.length) U.boot.value = Math.min(HIGH, U.boot.value + dt * 1.9);
     const goal = solid ? HIGH : LOW, c = Math.max(U.cut.value, LOW);
     U.cut.value = calm ? goal : c + clamp(goal - c, -dt * 2.1, dt * 2.1);
     plane.constant = U.cut.value; const on = U.cut.value > LOW + .01; reals.forEach(m => m.visible = on);
-    if (!drag) { vel = damp(vel, calm || now === 0 ? 0 : .35, 1.6, dt); yaw += vel * dt;
-      if (now === 0) yaw = damp(yaw, calm ? -.3 : Math.sin(t * .7) * .55, 1.5, dt); // kartu tipis: diayun supaya tidak terlihat dari tepinya
+    if (!drag) { vel = damp(vel, calm || cards ? 0 : .35, 1.6, dt); yaw += vel * dt;
+      if (cards) yaw = damp(yaw, calm ? -.3 : Math.sin(t * .7) * .55, 1.5, dt); // kartu tipis: diayun supaya tidak terlihat dari tepinya
       pitch = damp(pitch, 0, 1.2, dt); }
     spin.rotation.set(pitch, yaw, 0); spin.position.y = calm ? 0 : Math.sin(t * 1.2) * .05;
     mixers.forEach(m => !calm && m.update(dt));
@@ -282,5 +273,5 @@ function lab() {
   });
 }
 
-try { hero(); lab(); } catch (e) { console.error(e); document.documentElement.classList.add('no3d'); }
+try { document.getElementById('keys') ? hero() : lab(); } catch (e) { console.error(e); document.documentElement.classList.add('no3d'); }
 })();

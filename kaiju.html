@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Night: Kaiju Apocalypse, game dari Dua Reka</title>
+<meta name="description" content="Top-down boss shooter: buru lima belas Kaiju dalam satu malam. Sedang dikembangkan oleh Dua Reka.">
+<meta property="og:title" content="Last Night: Kaiju Apocalypse, game dari Dua Reka">
+<meta property="og:description" content="Top-down boss shooter: buru lima belas Kaiju dalam satu malam. Sedang dikembangkan oleh Dua Reka.">
+<meta property="og:url" content="https://duareka25.github.io/kaiju.html">
+<meta property="og:image" content="https://duareka25.github.io/img/og.png">
+<meta name="theme-color" content="#fdd504">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo"><img src="img/logo.webp" width="900" height="236" alt="Dua Reka, ke beranda"></a>
+  <nav aria-label="Navigasi utama">
+    <a href="tebak-kartu.html" data-s="Kartu">Tebak Kartu</a>
+    <a href="kaiju.html" aria-current="page">Kaiju</a>
+    <a href="bengkel.html">Bengkel</a>
+    <a href="cara.html" data-s="Cara">Cara kami bekerja</a>
+  </nav>
+</header>
+
+<main id="isi">
+<section class="lab" aria-label="Last Night: Kaiju Apocalypse">
+  <div class="stage"><canvas id="holo" aria-hidden="true"></canvas></div>
+    <article class="intro" id="kaiju" data-model="kaiju">
+      <div class="intro-body">
+        <img class="appicon" src="img/i-kaiju.webp" width="192" height="192" alt="">
+        <h1>Last Night: Kaiju Apocalypse</h1>
+        <p>Dalam satu malam, lima belas Kaiju bangkit. Buru mereka satu per satu di kota yang hancur. Saat yang terakhir tumbang, malam itu dimulai lagi.</p>
+        <dl><div><dt>Jenis</dt><dd>Top-down boss shooter</dd></div><div><dt>Untuk</dt><dd>Android, Windows, web</dd></div><div><dt>Status</dt><dd>Dalam pengembangan</dd></div></dl>
+        <button class="btn ghost only3d" data-toggle type="button" aria-pressed="false">Lihat wujud aslinya</button>
+      </div>
+    </article>
+</section>
+<div class="world night">
+      <div class="wrap">
+        <h2>Incar titik lemahnya, menghindar tepat waktu</h2>
+        <p class="lede">Setiap Kaiju punya pola serangan dan inti menyala yang harus kamu incar. Ada 22 senjata di gudang untuk menjatuhkannya.</p>
+        <div class="grid">
+          <a class="shot lead" href="img/k-eboss_3.webp"><img loading="lazy" src="img/k-eboss_3.webp" width="1600" height="900" alt="Pertarungan melawan The Alpha di arena merah dengan peluru menyebar"></a>
+          <a class="shot" href="img/k-card_5.webp"><img loading="lazy" src="img/k-card_5.webp" width="1600" height="900" alt="Frostmaw menembakkan barisan paku es di jalan bersalju"></a>
+          <a class="shot" href="img/k-boss_in_6.webp"><img loading="lazy" src="img/k-boss_in_6.webp" width="1600" height="900" alt="Voltar menembakkan dua sinar listrik"></a>
+          <a class="shot" href="img/k-rush_4.webp"><img loading="lazy" src="img/k-rush_4.webp" width="1600" height="900" alt="Mode Boss Rush melawan Kerocon di jalan kota"></a>
+          <a class="shot" href="img/k-fboss_8.webp"><img loading="lazy" src="img/k-fboss_8.webp" width="1600" height="900" alt="Frostmaw menyemburkan napas es"></a>
+          <a class="shot" href="img/k-story_1.webp"><img loading="lazy" src="img/k-story_1.webp" width="1600" height="900" alt="Adegan cerita: Lifeline berbicara dengan Ranger di jalan bersalju"></a>
+          <a class="shot" href="img/k-huntmap.webp"><img loading="lazy" src="img/k-huntmap.webp" width="1600" height="900" alt="Hunt Map berisi lima belas target Kaiju"></a>
+          <a class="shot" href="img/k-armory.webp"><img loading="lazy" src="img/k-armory.webp" width="1600" height="900" alt="Armory dengan statistik senjata Volt Pistol"></a>
+          <a class="shot" href="img/k-briefing.webp"><img loading="lazy" src="img/k-briefing.webp" width="1600" height="900" alt="Mission Briefing untuk Voltar"></a>
+        </div>
+        <h2>Lima belas target malam ini</h2>
+        <ul class="roster" id="roster"></ul>
+      </div>
+    </div>
+</main>
+
+<footer>
+  <img src="img/logo.webp" width="900" height="236" alt="Dua Reka" loading="lazy">
+  <p>Developer game indie, dibuat berdua di Indonesia.</p>
+  <a href="bengkel.html">Berikutnya: Bengkel Life</a>
+</footer>
+
+<dialog id="box" aria-label="Screenshot ukuran penuh"><form method="dialog"><button aria-label="Tutup screenshot">Tutup</button></form><img alt=""><p></p></dialog>
+
+<script defer src="js/three.min.js"></script>
+<script defer src="js/model-kaiju.js"></script>
+<script defer src="js/page.js"></script>
+<script defer src="js/scene.js"></script>
+</body>
+</html>
