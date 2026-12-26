@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua Reka, developer game indie dari Indonesia</title>
+<meta name="description" content="Dua Reka adalah developer game indie beranggotakan dua orang. Kami sedang membuat Tebak Kartu, Last Night: Kaiju Apocalypse, dan Bengkel Life Simulator 3D.">
+<meta property="og:title" content="Dua Reka">
+<meta property="og:description" content="Dua orang, tiga game. Developer game indie dari Indonesia.">
+<meta property="og:image" content="https://duareka25.github.io/img/og.png">
+<meta name="theme-color" content="#fdd504">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#game">Langsung ke daftar game</a>
+
+<header class="nav">
+  <a href="#atas" class="nav-logo"><img src="img/logo.webp" width="900" height="236" alt="Dua Reka, kembali ke atas"></a>
+  <nav aria-label="Navigasi utama">
+    <a href="#tebak">Tebak Kartu</a>
+    <a href="#kaiju">Kaiju</a>
+    <a href="#bengkel">Bengkel</a>
+    <a href="#cara">Cara kami bekerja</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="atas">
+  <canvas id="keys" aria-hidden="true"></canvas>
+  <img class="fallback" src="img/icon.png" width="512" height="512" alt="">
+  <div class="hero-text">
+    <h1>Dua orang.<br>Tiga game.</h1>
+    <p>Dua Reka adalah developer game indie dari Indonesia. Kami merancang, membangun, dan merilis game kami sendiri.</p>
+    <a class="btn" href="#game">Lihat ketiga game</a>
+  </div>
+  <p class="hint only3d">Tekan tutsnya, <span class="mouse">atau pakai <kbd>D</kbd> dan <kbd>R</kbd> di keyboard</span></p>
+</section>
+
+<section class="lab" id="game" aria-label="Game kami">
+  <div class="stage">
+    <canvas id="holo" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="chapters">
+    <!-- TEBAK KARTU -->
+    <article class="intro" id="tebak" data-model="kartu">
+      <div class="intro-body">
+        <img class="appicon" src="img/i-tebak.webp" width="192" height="192" alt="">
+        <h2>Tebak Kartu</h2>
+        <p>Satu kartu dibuka sebentar, lalu semuanya ditutup dan dikocok di depan matamu. Ikuti posisinya, ketuk yang benar. Gampang, sampai kocokannya mulai cepat.</p>
+        <dl><div><dt>Jenis</dt><dd>Kartu, memori</dd></div><div><dt>Untuk</dt><dd>Android</dd></div><div><dt>Status</dt><dd>Dalam pengembangan</dd></div></dl>
+        <button class="btn ghost only3d" data-toggle type="button" aria-pressed="false">Lihat wujud aslinya</button>
+      </div>
+    </article>
+    <div class="world felt">
+      <div class="wrap play">
+        <div class="play-text">
+          <h3>Coba di sini</h3>
+          <p>Ingat Raja Sekop, ikuti kocokannya, lalu pilih kartunya. Tiap tebakan benar membuat kocokan berikutnya lebih cepat.</p>
+          <button class="btn" id="deal" type="button">Kocok kartunya</button>
+          <p class="msg" id="msg" role="status">Beruntun: 0</p>
+        </div>
+        <div class="table" id="table" role="group" aria-label="Tiga kartu di meja">
+          <button class="card up" type="button" disabled><img class="front" src="img/c-nusantara_1.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+          <button class="card up" type="button" disabled><img class="front" src="img/c-kacapatri_0.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+          <button class="card up" type="button" disabled><img class="front" src="img/c-topeng_1.webp" alt=""><img class="back" src="img/c-ukiran-koral.webp" alt=""></button>
+        </div>
+      </div>
+      <div class="wrap">
+        <h3>Tiga mode, sembilan set kartu</h3>
+        <p class="lede">Main santai di Klasik, kejar 90 detik di Lawan Waktu, atau bertahan dengan satu nyawa di Tanpa Batas.</p>
+      </div>
+      <div class="fan">
+        <a class="shot" href="img/tk-mode.webp"><img loading="lazy" src="img/tk-mode.webp" width="720" height="1413" alt="Layar pilih mode Tebak Kartu: Klasik, Lawan Waktu, dan Tanpa Batas"></a>
+        <a class="shot" href="img/tk-ingat.webp"><img loading="lazy" src="img/tk-ingat.webp" width="720" height="1413" alt="Empat kartu di meja hijau, satu terbuka: 10 Sekop"></a>
+        <a class="shot" href="img/tk-kocok.webp"><img loading="lazy" src="img/tk-kocok.webp" width="720" height="1413" alt="Kartu tertutup sedang dikocok dan saling bertukar tempat"></a>
+        <a class="shot" href="img/tk-benar.webp"><img loading="lazy" src="img/tk-benar.webp" width="720" height="1413" alt="Tebakan benar, skor bertambah 30"></a>
+        <a class="shot" href="img/tk-toko.webp"><img loading="lazy" src="img/tk-toko.webp" width="720" height="1413" alt="Toko Kartu dengan berbagai desain punggung kartu"></a>
+      </div>
+    </div>
+
+    <!-- KAIJU -->
+    <article class="intro" id="kaiju" data-model="kaiju">
+      <div class="intro-body">
+        <img class="appicon" src="img/i-kaiju.webp" width="192" height="192" alt="">
+        <h2>Last Night: Kaiju Apocalypse</h2>
+        <p>Dalam satu malam, lima belas Kaiju bangkit. Buru mereka satu per satu di kota yang hancur. Saat yang terakhir tumbang, malam itu dimulai lagi.</p>
+        <dl><div><dt>Jenis</dt><dd>Top-down boss shooter</dd></div><div><dt>Untuk</dt><dd>Android, Windows, web</dd></div><div><dt>Status</dt><dd>Dalam pengembangan</dd></div></dl>
+        <button class="btn ghost only3d" data-toggle type="button" aria-pressed="false">Lihat wujud aslinya</button>
+      </div>
+    </article>
+    <div class="world night">
+      <div class="wrap">
+        <h3>Incar titik lemahnya, menghindar tepat waktu</h3>
+        <p class="lede">Setiap Kaiju punya pola serangan dan inti menyala yang harus kamu incar. Ada 22 senjata di gudang untuk menjatuhkannya.</p>
+        <div class="grid">
+          <a class="shot lead" href="img/k-eboss_3.webp"><img loading="lazy" src="img/k-eboss_3.webp" width="1600" height="900" alt="Pertarungan melawan The Alpha di arena merah dengan peluru menyebar"></a>
+          <a class="shot" href="img/k-card_5.webp"><img loading="lazy" src="img/k-card_5.webp" width="1600" height="900" alt="Frostmaw menembakkan barisan paku es di jalan bersalju"></a>
+          <a class="shot" href="img/k-boss_in_6.webp"><img loading="lazy" src="img/k-boss_in_6.webp" width="1600" height="900" alt="Voltar menembakkan dua sinar listrik"></a>
+          <a class="shot" href="img/k-rush_4.webp"><img loading="lazy" src="img/k-rush_4.webp" width="1600" height="900" alt="Mode Boss Rush melawan Kerocon di jalan kota"></a>
+          <a class="shot" href="img/k-fboss_8.webp"><img loading="lazy" src="img/k-fboss_8.webp" width="1600" height="900" alt="Frostmaw menyemburkan napas es"></a>
+          <a class="shot" href="img/k-story_1.webp"><img loading="lazy" src="img/k-story_1.webp" width="1600" height="900" alt="Adegan cerita: Lifeline berbicara dengan Ranger di jalan bersalju"></a>
+          <a class="shot" href="img/k-huntmap.webp"><img loading="lazy" src="img/k-huntmap.webp" width="1600" height="900" alt="Hunt Map berisi lima belas target Kaiju"></a>
+          <a class="shot" href="img/k-armory.webp"><img loading="lazy" src="img/k-armory.webp" width="1600" height="900" alt="Armory dengan statistik senjata Volt Pistol"></a>
+          <a class="shot" href="img/k-briefing.webp"><img loading="lazy" src="img/k-briefing.webp" width="1600" height="900" alt="Mission Briefing untuk Voltar"></a>
+        </div>
+        <h3>Lima belas target malam ini</h3>
+        <ul class="roster" id="roster"></ul>
+      </div>
+    </div>
+
+    <!-- BENGKEL -->
+    <article class="intro" id="bengkel" data-model="motor">
+      <div class="intro-body">
+        <img class="appicon" src="img/i-bengkel.webp" width="192" height="192" alt="">
+        <h2>Bengkel Life Simulator 3D</h2>
+        <p>Kelola bengkel motormu sendiri, dari satu alat tambal ban sampai paling ramai sekota. Rekrut mekanik, layani pelanggan rewel, dan jaga kasnya tetap hidup.</p>
+        <dl><div><dt>Jenis</dt><dd>Simulasi, manajemen</dd></div><div><dt>Untuk</dt><dd>Android, Windows, web</dd></div><div><dt>Status</dt><dd>Dalam pengembangan</dd></div></dl>
+        <button class="btn ghost only3d" data-toggle type="button" aria-pressed="false">Lihat wujud aslinya</button>
+      </div>
+    </article>
+    <div class="world shop">
+      <div class="wrap">
+        <h3>Satu bengkel, dua dunia</h3>
+        <p class="lede">Bengkel Life berawal sebagai game pixel art. Aturan mainnya kami bawa ke 3D, dan sekarang kamu bisa berjalan di dalamnya.</p>
+        <div class="compare">
+          <img src="img/b-kantor.webp" width="1600" height="900" alt="Bengkel Life versi 3D: kantor manajer dilihat dari atas">
+          <img class="over" src="img/p-iso.webp" width="1080" height="608" alt="Bengkel Life versi pixel art: ruang tunggu dan ruang kerja">
+          <span class="tag l">Pixel art</span><span class="tag r">3D</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan versi pixel art dan versi 3D">
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Dari buka rolling door sampai naik podium</h3>
+        <p class="lede">Servis motor, wawancara karyawan, lembur saat hujan, lalu kirim mekanik terbaikmu ke Lomba Mekanik.</p>
+        <div class="row">
+          <a class="shot" style="--r:1.778" href="img/b-lomba.webp"><img loading="lazy" src="img/b-lomba.webp" width="1600" height="900" alt="Lomba Mekanik babak teknik dengan motor matic merah di atas panggung"></a>
+          <a class="shot" style="--r:1.778" href="img/b-juara.webp"><img loading="lazy" src="img/b-juara.webp" width="1600" height="900" alt="Podium juara Lomba Mekanik dengan confetti"></a>
+        </div>
+        <div class="row tall">
+          <a class="shot" style="--r:.5625" href="img/b-buka.webp"><img loading="lazy" src="img/b-buka.webp" width="800" height="1422" alt="Manajer berdiri di depan Bengkel Juragan saat pintunya terbuka"></a>
+          <a class="shot" style="--r:.5625" href="img/b-mekanik.webp"><img loading="lazy" src="img/b-mekanik.webp" width="800" height="1422" alt="Mekanik berbaju biru memeriksa roda belakang motor"></a>
+          <a class="shot" style="--r:.5625" href="img/b-lembur.webp"><img loading="lazy" src="img/b-lembur.webp" width="800" height="1422" alt="Mekanik berbaju merah menyervis motor di malam hari"></a>
+          <a class="shot" style="--r:.5625" href="img/b-bandung.webp"><img loading="lazy" src="img/b-bandung.webp" width="800" height="1422" alt="Gerbang kota Bandung saat hujan"></a>
+          <a class="shot" style="--r:.4615" href="img/p-main.webp"><img loading="lazy" src="img/p-main.webp" width="720" height="1560" alt="Versi pixel art: bengkel, jalan, dan rumah-rumah di sekitarnya"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="cara">
+  <div class="wrap">
+    <h2>Berdua, dari ide sampai rilis</h2>
+    <p class="big">Kami developer game indie dengan tim dua orang. Tekan tutsnya untuk mengikuti perjalanan Tebak Kartu.</p>
+    <div class="desk">
+      <div class="screen">
+        <div class="step">
+          <div class="say"><h3>Ide</h3><p>Memilih game yang ingin kami mainkan sendiri. Tebak Kartu dimulai dari satu aturan: ingat, ikuti, tebak.</p></div>
+          <svg class="sketch" viewBox="0 0 520 330" role="img" aria-label="Sketsa aturan Tebak Kartu: tiga kartu, dua di antaranya bertukar tempat">
+            <g transform="rotate(-4 95 190)"><rect pathLength="1" x="35" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M95 160c-14 18-32 25-32 42 0 16 20 20 28 7l-6 24h20l-6-24c8 13 28 9 28-7 0-17-18-24-32-42z"/></g>
+            <g transform="rotate(2 260 190)"><rect pathLength="1" x="200" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M240 172c2-28 42-26 41 0-1 18-21 18-21 38M260 230v2"/></g>
+            <g transform="rotate(5 425 190)"><rect pathLength="1" x="365" y="105" width="120" height="172" rx="13"/><path pathLength="1" d="M405 172c2-28 42-26 41 0-1 18-21 18-21 38M425 230v2"/></g>
+            <path class="late" pathLength="1" d="M98 82C150 12 370 8 424 78M424 78l-5-27M424 78l-26-10M424 302c-70 32-256 30-324 2M100 304l25-9M100 304l19 19"/>
+          </svg>
+        </div>
+        <div class="step">
+          <div class="say"><h3>Kode</h3><p>Merancang aturan main dan mencobanya langsung. Ini inti kode yang mengocok kartu di halaman ini.</p></div>
+          <div class="code"><pre><code><i>// tukar dua kartu secara acak</i>
+const a = acak(3);
+const b = (a + 1 + acak(2)) % 3;
+
+[slots[a], slots[b]] =
+  [slots[b], slots[a]];
+
+place();</code></pre><div class="mix" aria-hidden="true"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"><img src="img/c-ukiran-koral.webp" width="260" height="390" alt="" loading="lazy"></div></div>
+        </div>
+        <div class="step">
+          <div class="say"><h3>Visual</h3><p>Menentukan gaya dan memilih hasil akhirnya. Setiap set kartu punya karakter sendiri.</p></div>
+          <div class="hand"><img src="img/c-delta_0.webp" width="360" height="540" alt="Raja Hati, set Delta" loading="lazy"><img src="img/c-nusantara_1.webp" width="360" height="540" alt="Ratu Hati, set Nusantara" loading="lazy"><img src="img/c-kacapatri_0.webp" width="360" height="540" alt="Raja Hati, set Kaca Patri" loading="lazy"><img src="img/c-orbit_0.webp" width="360" height="540" alt="Raja Hati, set Orbit" loading="lazy"><img src="img/c-topeng_1.webp" width="360" height="540" alt="Ratu Hati, set Topeng" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="say"><h3>Promosi</h3><p>Menentukan cerita yang ingin disampaikan. Ini beberapa poster untuk Instagram.</p></div>
+          <div class="posters"><img src="img/tk-poster-03.webp" width="640" height="800" alt="Poster Tebak Kartu: Ingat kartu ini" loading="lazy"><img src="img/tk-poster-01.webp" width="640" height="800" alt="Poster Tebak Kartu: Ingat, ikuti, tebak" loading="lazy"><img src="img/tk-poster-07.webp" width="640" height="800" alt="Poster Tebak Kartu: 5 kali beruntun" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="say"><h3>Rilis</h3><p>Menekan tombol terbit. Tebak Kartu segera hadir di Android.</p></div>
+          <div class="launch"><img src="img/i-tebak.webp" width="192" height="192" alt="Ikon aplikasi Tebak Kartu" loading="lazy"><img class="phone" src="img/tk-mode.webp" width="720" height="1413" alt="Tebak Kartu di layar HP, menu pilihan mode" loading="lazy"></div>
+        </div>
+      </div>
+      <fieldset class="keys">
+        <legend>Pilih tahap</legend>
+        <label><input type="radio" name="tahap" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM10 21h4"/></svg>Ide</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Kode</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3 10 13M10 13c-4-1-6 2-6 7 5 1 8-1 8-5zM14 9l3 3"/></svg>Visual</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 5V5L7 10zM7 14l1 6h3l-1-5M21 10v4"/></svg>Promosi</span></label>
+        <label><input type="radio" name="tahap"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v8H5M10 8l-5 5 5 5"/></svg>Rilis</span></label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" width="900" height="236" alt="Dua Reka" loading="lazy">
+  <p>Developer game indie, dibuat berdua di Indonesia.</p>
+  <a href="#atas">Kembali ke atas</a>
+</footer>
+
+<dialog id="box" aria-label="Screenshot ukuran penuh"><form method="dialog"><button aria-label="Tutup screenshot">Tutup</button></form><img alt=""><p></p></dialog>
+
+<script defer src="js/three.min.js"></script>
+<script defer src="js/models.js"></script>
+<script defer src="js/page.js"></script>
+<script defer src="js/scene.js"></script>
+</body>
+</html>
